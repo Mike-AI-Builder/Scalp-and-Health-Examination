@@ -1,323 +1,391 @@
-import React, { useState } from 'react';
-import { ClipboardList, User, Droplets, Activity, Sparkles, Stethoscope, Printer } from 'lucide-react';
-
-const App = () => {
-  const [formData, setFormData] = useState({});
-
-  const handlePrint = () => {
-    window.print();
-  };
-
-  const SectionHeader = ({ icon: Icon, title }) => (
-    <div className="flex items-center gap-2 border-b-2 border-teal-500 pb-2 mb-6">
-      <Icon className="text-teal-600 w-6 h-6" />
-      <h2 className="text-xl font-bold text-gray-800">{title}</h2>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>360度全效頭皮與健康檢測諮詢表</title>
+  <!-- 載入 Tailwind CSS 用於排版 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 FontAwesome 用於圖示 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 讓單選/複選框的顏色支援 Tailwind 的 focus 色系 */
+    [type='radio']:focus, [type='checkbox']:focus {
+      outline: 2px solid transparent;
+      outline-offset: 2px;
+      --tw-ring-color: #14b8a6;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+  <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+    
+    <!-- Header -->
+    <div class="bg-teal-700 text-white p-8 text-center relative">
+      <button 
+        onclick="window.print()"
+        class="absolute top-4 right-4 p-3 bg-teal-600 hover:bg-teal-500 rounded-full transition-colors print:hidden"
+        title="列印問卷"
+      >
+        <i class="fa-solid fa-print text-lg"></i>
+      </button>
+      <h1 class="text-3xl md:text-4xl font-extrabold mb-4 tracking-wider">
+        360度全效頭皮與健康檢測諮詢表
+      </h1>
+      <p class="text-teal-100 text-lg max-w-2xl mx-auto leading-relaxed">
+        親愛的貴賓您好：<br/>
+        頭皮是反映身體內在健康的明鏡。為了提供您最精準的「頭皮工程」方案，請協助我們完成以下檢測。
+      </p>
     </div>
-  );
 
-  return (
-    <div className="min-h-screen bg-gray-50 py-8 px-4 sm:px-6 lg:px-8 font-sans">
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden">
+    <div class="p-8 space-y-12">
+      
+      <!-- Section 1: 基本資料 -->
+      <section>
+        <div class="flex items-center gap-2 border-b-2 border-teal-500 pb-2 mb-6">
+          <i class="fa-solid fa-user text-teal-600 text-xl w-6 text-center"></i>
+          <h2 class="text-xl font-bold text-gray-800">一、 基本資料與生活型態</h2>
+        </div>
         
-        {/* Header */}
-        <div className="bg-teal-700 text-white p-8 text-center relative">
-          <button 
-            onClick={handlePrint}
-            className="absolute top-4 right-4 p-2 bg-teal-600 hover:bg-teal-500 rounded-full transition-colors print:hidden"
-            title="列印問卷"
-          >
-            <Printer className="w-5 h-5" />
-          </button>
-          <h1 className="text-3xl md:text-4xl font-extrabold mb-4 tracking-wider">
-            360度全效頭皮與健康檢測諮詢表
-          </h1>
-          <p className="text-teal-100 text-lg max-w-2xl mx-auto leading-relaxed">
-            親愛的貴賓您好：<br/>
-            頭皮是反映身體內在健康的明鏡。為了提供您最精準的「頭皮工程」方案，請協助我們完成以下檢測。
-          </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">姓名</label>
+            <input type="text" class="w-full border-b border-gray-300 px-2 py-1 focus:outline-none focus:border-teal-500 bg-transparent" placeholder="請輸入姓名" />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">性別</label>
+            <div class="flex gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 男</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 女</label>
+            </div>
+          </div>
+          <div class="space-y-2 md:col-span-2">
+            <label class="block text-sm font-semibold text-gray-700">年齡</label>
+            <div class="flex flex-wrap gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="age" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 20↓</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="age" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 21-35</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="age" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 36-50</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="age" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 51-65</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="age" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 65↑</label>
+            </div>
+          </div>
+          <div class="space-y-2 md:col-span-2">
+            <label class="block text-sm font-semibold text-gray-700">職業</label>
+            <div class="flex flex-wrap gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="job" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 學生</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="job" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 內勤</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="job" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 外勤/業務</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="job" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 勞力</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="job" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 退休/家管</label>
+            </div>
+          </div>
+          <div class="space-y-2 md:col-span-2">
+            <label class="block text-sm font-semibold text-gray-700">通勤方式</label>
+            <div class="flex flex-wrap items-center gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="commute" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 大眾運輸</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="commute" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 汽車</label>
+              <label class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="commute" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 機車 
+                <span class="text-gray-500 text-sm ml-1">(戴安全帽約 <input type="number" class="w-12 border-b border-gray-400 text-center focus:outline-none" /> 小時/天)</span>
+              </label>
+            </div>
+          </div>
+          <div class="space-y-2 md:col-span-2">
+            <label class="block text-sm font-semibold text-gray-700">近期狀態</label>
+            <div class="flex flex-wrap gap-4 pt-1">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 無</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 備孕/產後</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 更年期</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 青春期</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 服藥中</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 洗護習慣 -->
+      <section>
+        <div class="flex items-center gap-2 border-b-2 border-teal-500 pb-2 mb-6">
+          <i class="fa-solid fa-droplet text-teal-600 text-xl w-6 text-center"></i>
+          <h2 class="text-xl font-bold text-gray-800">二、 日常洗護習慣</h2>
         </div>
 
-        <div className="p-8 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-teal-50/50 p-6 rounded-xl">
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold text-gray-700">洗頭頻率</label>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="wash_freq" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 每天</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="wash_freq" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 兩天一次</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="wash_freq" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 三天以上</label>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold text-gray-700">洗髮水溫</label>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="water_temp" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 偏熱 (有熱感)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="water_temp" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 溫水 (接近體溫)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="water_temp" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 偏冷</label>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold text-gray-700">吹髮習慣</label>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="dry_habit" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 立刻吹全乾</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="dry_habit" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 吹半乾</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="dry_habit" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 自然乾/毛巾包著</label>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <label class="block text-sm font-semibold text-gray-700">造型/染燙</label>
+            <div class="flex flex-col gap-2">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="styling" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 常使用造型品/電棒</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="styling" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 近三個月有染燙</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="styling" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 無</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 頭皮現況 -->
+      <section>
+        <div class="flex items-center gap-2 border-b-2 border-teal-500 pb-2 mb-6">
+          <i class="fa-solid fa-clipboard-list text-teal-600 text-xl w-6 text-center"></i>
+          <h2 class="text-xl font-bold text-gray-800">三、 頭皮與秀髮現況 (可複選)</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+            <h3 class="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">A. 油脂與環境</h3>
+            <div class="space-y-2">
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>隔天早上就油塌</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>下午有油垢異味</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>長紅腫毛囊炎</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>頭皮乾燥緊繃</span>
+              </label>
+            </div>
+          </div>
           
-          {/* Section 1: 基本資料 */}
-          <section>
-            <SectionHeader icon={User} title="一、 基本資料與生活型態" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700">姓名</label>
-                <input type="text" className="w-full border-b border-gray-300 px-2 py-1 focus:outline-none focus:border-teal-500 bg-transparent" placeholder="請輸入姓名" />
-              </div>
-              <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700">性別</label>
-                <div className="flex gap-4 pt-1">
-                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 男</label>
-                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="gender" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 女</label>
-                </div>
-              </div>
-              <div className="space-y-2 md:col-span-2">
-                <label className="block text-sm font-semibold text-gray-700">年齡</label>
-                <div className="flex flex-wrap gap-4 pt-1">
-                  {['20↓', '21-35', '36-50', '51-65', '65↑'].map(age => (
-                    <label key={age} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="age" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {age}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-2 md:col-span-2">
-                <label className="block text-sm font-semibold text-gray-700">職業</label>
-                <div className="flex flex-wrap gap-4 pt-1">
-                  {['學生', '內勤', '外勤/業務', '勞力', '退休/家管'].map(job => (
-                    <label key={job} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="job" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {job}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-2 md:col-span-2">
-                <label className="block text-sm font-semibold text-gray-700">通勤方式</label>
-                <div className="flex flex-wrap items-center gap-4 pt-1">
-                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="commute" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 大眾運輸</label>
-                  <label className="flex items-center gap-2 cursor-pointer"><input type="radio" name="commute" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 汽車</label>
-                  <label className="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="commute" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 機車 
-                    <span className="text-gray-500 text-sm ml-1">(戴安全帽約 <input type="number" className="w-12 border-b border-gray-400 text-center focus:outline-none" /> 小時/天)</span>
-                  </label>
-                </div>
-              </div>
-              <div className="space-y-2 md:col-span-2">
-                <label className="block text-sm font-semibold text-gray-700">近期狀態</label>
-                <div className="flex flex-wrap gap-4 pt-1">
-                  {['無', '備孕/產後', '更年期', '青春期', '服藥中'].map(status => (
-                    <label key={status} className="flex items-center gap-2 cursor-pointer"><input type="checkbox" className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> {status}</label>
-                  ))}
-                </div>
+          <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+            <h3 class="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">B. 角質與敏感</h3>
+            <div class="space-y-2">
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>經常搔癢想抓</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>頭皮泛紅/紅血絲</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>細小乾燥白屑</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>塊狀偏黃油屑</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+            <h3 class="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">C. 髮根與豐盈</h3>
+            <div class="space-y-2">
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>洗頭掉髮量增加</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>枕頭上有明顯落髮</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>髮際線後退(M型)</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>分線變寬/地中海</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+            <h3 class="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">D. 髮絲結構</h3>
+            <div class="space-y-2">
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>髮尾分岔斷裂</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>梳髮經常打結</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>生長速度變慢</span>
+              </label>
+              <label class="flex items-start gap-2 cursor-pointer text-sm">
+                <input type="checkbox" class="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> <span>白髮突然增加</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 內在健康 -->
+      <section>
+        <div class="flex items-center gap-2 border-b-2 border-teal-500 pb-2 mb-6">
+          <i class="fa-solid fa-heart-pulse text-teal-600 text-xl w-6 text-center"></i>
+          <h2 class="text-xl font-bold text-gray-800">四、 內在健康檢視 (F.O.R.M.H.D)</h2>
+        </div>
+
+        <div class="space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
+            <label class="font-semibold text-gray-700 min-w-[100px]">飲食偏好</label>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 愛吃甜食/手搖</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 愛吃油炸/辛辣</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 節食中</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" class="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> 均衡</label>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
+            <label class="font-semibold text-gray-700 min-w-[100px]">蛋白質攝取</label>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="protein" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 充足 (肉/蛋/豆)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="protein" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 很少吃肉</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="protein" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 不確定</label>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
+            <label class="font-semibold text-gray-700 min-w-[100px]">水分補充</label>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="water" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 低於 1000cc</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="water" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 約 1500cc</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="water" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 足量 2000cc↑</label>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
+            <label class="font-semibold text-gray-700 min-w-[100px]">睡眠品質</label>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sleep" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 習慣熬夜(12點後)</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sleep" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 淺眠多夢</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="sleep" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 品質佳</label>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 pb-3">
+            <label class="font-semibold text-gray-700 min-w-[100px]">近期壓力</label>
+            <div class="flex flex-wrap gap-4">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="stress" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 壓力極大/焦慮</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="stress" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 偶爾有壓力</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="stress" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 生活輕鬆</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: 改善期望 -->
+      <section>
+        <div class="flex items-center gap-2 border-b-2 border-teal-500 pb-2 mb-6">
+          <i class="fa-solid fa-wand-magic-sparkles text-teal-600 text-xl w-6 text-center"></i>
+          <h2 class="text-xl font-bold text-gray-800">五、 改善期望</h2>
+        </div>
+
+        <div class="space-y-6">
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">您目前最想優先解決的問題？</label>
+            <input type="text" class="w-full border-b-2 border-gray-300 px-2 py-2 focus:outline-none focus:border-teal-500 bg-gray-50 rounded-t-sm" placeholder="請簡述您的困擾..." />
+          </div>
+          <div class="space-y-2">
+            <label class="block text-sm font-semibold text-gray-700">是否願意每天花 3-5 分鐘進行居家養護？</label>
+            <div class="flex flex-wrap gap-6 pt-2">
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="willingness" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 非常願意</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="willingness" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 有效就願意</label>
+              <label class="flex items-center gap-2 cursor-pointer"><input type="radio" name="willingness" class="w-4 h-4 text-teal-600 focus:ring-teal-500" /> 沒時間</label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consultant Area (For Staff Only) -->
+      <div class="mt-12 bg-gray-800 text-white p-6 md:p-8 rounded-xl relative overflow-hidden print:bg-gray-100 print:text-black print:border-2 print:border-gray-800">
+        <!-- Background decoration -->
+        <i class="fa-solid fa-stethoscope absolute -right-4 -bottom-10 text-[180px] text-gray-700 opacity-50 print:opacity-10"></i>
+        
+        <div class="relative z-10">
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-gray-600 print:border-gray-300 pb-3">
+            <i class="fa-solid fa-user-doctor text-teal-400 print:text-gray-800"></i>
+            【顧問專屬診斷區】
+            <span class="text-sm font-normal text-gray-400 print:text-gray-600 ml-2">(由專業人員填寫)</span>
+          </h2>
+          
+          <div class="space-y-6">
+            <div>
+              <h3 class="font-semibold text-teal-300 print:text-black mb-3">1. 綜合診斷</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                  <span class="text-sm">油脂失衡 (淨化控油)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                  <span class="text-sm">敏弱乾燥 (保濕舒緩)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                  <span class="text-sm">髮根脆弱 (強健活絡)</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                  <span class="text-sm">結構受損 (深層修護)</span>
+                </label>
               </div>
             </div>
-          </section>
 
-          {/* Section 2: 洗護習慣 */}
-          <section>
-            <SectionHeader icon={Droplets} title="二、 日常洗護習慣" />
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-teal-50/50 p-6 rounded-xl">
-              <div className="space-y-3">
-                <label className="block text-sm font-semibold text-gray-700">洗頭頻率</label>
-                <div className="flex flex-col gap-2">
-                  {['每天', '兩天一次', '三天以上'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="wash_freq" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
+            <div>
+              <h3 class="font-semibold text-teal-300 print:text-black mb-3">2. 專屬處方箋</h3>
+              <div class="space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <span class="text-sm min-w-[180px]">【外用 SATINIQUE 系列】：</span>
+                  <input type="text" class="flex-1 bg-gray-700 border-b border-gray-500 px-2 py-1 text-white focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" placeholder="請填寫建議產品..." />
                 </div>
-              </div>
-              <div className="space-y-3">
-                <label className="block text-sm font-semibold text-gray-700">洗髮水溫</label>
-                <div className="flex flex-col gap-2">
-                  {['偏熱 (有熱感)', '溫水 (接近體溫)', '偏冷'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="water_temp" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-3">
-                <label className="block text-sm font-semibold text-gray-700">吹髮習慣</label>
-                <div className="flex flex-col gap-2">
-                  {['立刻吹全乾', '吹半乾', '自然乾/毛巾包著'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="dry_habit" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="space-y-3">
-                <label className="block text-sm font-semibold text-gray-700">造型/染燙</label>
-                <div className="flex flex-col gap-2">
-                  {['常使用造型品/電棒', '近三個月有染燙', '無'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="styling" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 3: 頭皮現況 */}
-          <section>
-            <SectionHeader icon={ClipboardList} title="三、 頭皮與秀髮現況 (可複選)" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-              <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <h3 className="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">A. 油脂與環境</h3>
-                <div className="space-y-2">
-                  {['隔天早上就油塌', '下午有油垢異味', '長紅腫毛囊炎', '頭皮乾燥緊繃'].map(opt => (
-                     <label key={opt} className="flex items-start gap-2 cursor-pointer text-sm">
-                       <input type="checkbox" className="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> 
-                       <span>{opt}</span>
-                     </label>
-                  ))}
-                </div>
-              </div>
-              <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <h3 className="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">B. 角質與敏感</h3>
-                <div className="space-y-2">
-                  {['經常搔癢想抓', '頭皮泛紅/紅血絲', '細小乾燥白屑', '塊狀偏黃油屑'].map(opt => (
-                     <label key={opt} className="flex items-start gap-2 cursor-pointer text-sm">
-                       <input type="checkbox" className="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> 
-                       <span>{opt}</span>
-                     </label>
-                  ))}
-                </div>
-              </div>
-              <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <h3 className="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">C. 髮根與豐盈</h3>
-                <div className="space-y-2">
-                  {['洗頭掉髮量增加', '枕頭上有明顯落髮', '髮際線後退(M型)', '分線變寬/地中海'].map(opt => (
-                     <label key={opt} className="flex items-start gap-2 cursor-pointer text-sm">
-                       <input type="checkbox" className="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> 
-                       <span>{opt}</span>
-                     </label>
-                  ))}
-                </div>
-              </div>
-              <div className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                <h3 className="font-bold text-teal-700 mb-3 border-b border-teal-100 pb-2">D. 髮絲結構</h3>
-                <div className="space-y-2">
-                  {['髮尾分岔斷裂', '梳髮經常打結', '生長速度變慢', '白髮突然增加'].map(opt => (
-                     <label key={opt} className="flex items-start gap-2 cursor-pointer text-sm">
-                       <input type="checkbox" className="w-4 h-4 mt-0.5 text-teal-600 rounded focus:ring-teal-500 shrink-0" /> 
-                       <span>{opt}</span>
-                     </label>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 4: 內在健康 */}
-          <section>
-            <SectionHeader icon={Activity} title="四、 內在健康檢視 (F.O.R.M.H.D)" />
-            <div className="space-y-5">
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
-                <label className="font-semibold text-gray-700 min-w-[100px]">飲食偏好</label>
-                <div className="flex flex-wrap gap-4">
-                  {['愛吃甜食/手搖', '愛吃油炸/辛辣', '節食中', '均衡'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="checkbox" className="w-4 h-4 text-teal-600 rounded focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
-                <label className="font-semibold text-gray-700 min-w-[100px]">蛋白質攝取</label>
-                <div className="flex flex-wrap gap-4">
-                  {['充足 (肉/蛋/豆)', '很少吃肉', '不確定'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="protein" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
-                <label className="font-semibold text-gray-700 min-w-[100px]">水分補充</label>
-                <div className="flex flex-wrap gap-4">
-                  {['低於 1000cc', '約 1500cc', '足量 2000cc↑'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="water" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 border-b border-gray-100 pb-3">
-                <label className="font-semibold text-gray-700 min-w-[100px]">睡眠品質</label>
-                <div className="flex flex-wrap gap-4">
-                  {['習慣熬夜(12點後)', '淺眠多夢', '品質佳'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="sleep" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-6 pb-3">
-                <label className="font-semibold text-gray-700 min-w-[100px]">近期壓力</label>
-                <div className="flex flex-wrap gap-4">
-                  {['壓力極大/焦慮', '偶爾有壓力', '生活輕鬆'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="stress" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Section 5: 改善期望 */}
-          <section>
-            <SectionHeader icon={Sparkles} title="五、 改善期望" />
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700">您目前最想優先解決的問題？</label>
-                <input type="text" className="w-full border-b-2 border-gray-300 px-2 py-2 focus:outline-none focus:border-teal-500 bg-gray-50 rounded-t-sm" placeholder="請簡述您的困擾..." />
-              </div>
-              <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700">是否願意每天花 3-5 分鐘進行居家養護？</label>
-                <div className="flex flex-wrap gap-6 pt-2">
-                  {['非常願意', '有效就願意', '沒時間'].map(opt => (
-                    <label key={opt} className="flex items-center gap-2 cursor-pointer"><input type="radio" name="willingness" className="w-4 h-4 text-teal-600 focus:ring-teal-500" /> {opt}</label>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* Consultant Area (For Staff Only) */}
-          <div className="mt-12 bg-gray-800 text-white p-6 md:p-8 rounded-xl relative overflow-hidden print:bg-gray-100 print:text-black print:border-2 print:border-gray-800">
-            {/* Background decoration */}
-            <Stethoscope className="absolute -right-8 -bottom-8 w-48 h-48 text-gray-700 opacity-50 print:opacity-10" />
-            
-            <div className="relative z-10">
-              <h2 className="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-gray-600 print:border-gray-300 pb-3">
-                <Stethoscope className="w-6 h-6 text-teal-400 print:text-gray-800" />
-                【顧問專屬診斷區】
-                <span className="text-sm font-normal text-gray-400 print:text-gray-600 ml-2">(由專業人員填寫)</span>
-              </h2>
-              
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-semibold text-teal-300 print:text-black mb-3">1. 綜合診斷</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-                    {['油脂失衡 (淨化控油)', '敏弱乾燥 (保濕舒緩)', '髮根脆弱 (強健活絡)', '結構受損 (深層修護)'].map(opt => (
-                      <label key={opt} className="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" className="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
-                        <span className="text-sm">{opt}</span>
-                      </label>
-                    ))}
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <span class="text-sm min-w-[180px]">【內服營養建議】：</span>
+                  <div class="flex flex-wrap items-center gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                      <span class="text-sm">蛋白素</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                      <span class="text-sm">B群</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                      <span class="text-sm">綜合維他命</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input type="checkbox" class="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
+                      <span class="text-sm">其他：</span>
+                      <input type="text" class="w-24 bg-gray-700 border-b border-gray-500 px-1 text-white text-sm focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" />
+                    </label>
                   </div>
                 </div>
+              </div>
+            </div>
 
-                <div>
-                  <h3 className="font-semibold text-teal-300 print:text-black mb-3">2. 專屬處方箋</h3>
-                  <div className="space-y-4">
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                      <span className="text-sm min-w-[180px]">【外用 SATINIQUE 系列】：</span>
-                      <input type="text" className="flex-1 bg-gray-700 border-b border-gray-500 px-2 py-1 text-white focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" placeholder="請填寫建議產品..." />
-                    </div>
-                    <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                      <span className="text-sm min-w-[180px]">【內服營養建議】：</span>
-                      <div className="flex flex-wrap items-center gap-4">
-                        {['蛋白素', 'B群', '綜合維他命'].map(opt => (
-                          <label key={opt} className="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" className="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
-                            <span className="text-sm">{opt}</span>
-                          </label>
-                        ))}
-                        <label className="flex items-center gap-2 cursor-pointer">
-                          <input type="checkbox" className="w-4 h-4 text-teal-500 rounded bg-gray-700 border-gray-600 focus:ring-teal-500 print:bg-white print:border-gray-400" /> 
-                          <span className="text-sm">其他：</span>
-                          <input type="text" className="w-24 bg-gray-700 border-b border-gray-500 px-1 text-white text-sm focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" />
-                        </label>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 pt-4 border-t border-gray-700 print:border-gray-300">
-                  <h3 className="font-semibold text-teal-300 print:text-black">3. 下次追蹤日期：</h3>
-                  <div className="flex items-center gap-2 text-lg">
-                    <input type="text" className="w-12 text-center bg-gray-700 border-b border-gray-500 focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" /> 月
-                    <input type="text" className="w-12 text-center bg-gray-700 border-b border-gray-500 focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" /> 日
-                  </div>
-                </div>
+            <div class="flex items-center gap-3 pt-4 border-t border-gray-700 print:border-gray-300">
+              <h3 class="font-semibold text-teal-300 print:text-black">3. 下次追蹤日期：</h3>
+              <div class="flex items-center gap-2 text-lg">
+                <input type="text" class="w-12 text-center bg-gray-700 border-b border-gray-500 focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" /> 月
+                <input type="text" class="w-12 text-center bg-gray-700 border-b border-gray-500 focus:outline-none focus:border-teal-400 print:bg-transparent print:text-black print:border-gray-400" /> 日
               </div>
             </div>
           </div>
-
         </div>
       </div>
-      
-      <div className="text-center mt-8 text-gray-500 text-sm print:hidden">
-        <p>本表單僅供健康諮詢與產品建議參考，非醫療診斷用途。</p>
-      </div>
-    </div>
-  );
-};
 
-export default App;
+    </div>
+  </div>
+  
+  <div class="text-center mt-8 text-gray-500 text-sm print:hidden">
+    <p>本表單僅供健康諮詢與產品建議參考，非醫療診斷用途。</p>
+  </div>
+</body>
+</html>
